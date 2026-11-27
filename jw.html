@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aabharan – Fine Gold &amp; Diamond Jewellery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#4a0f1f;--maroon2:#6b1a2e;--gold:#b98a2f;--gold2:#e3c46f;--blush:#f7ede9;--paper:#fdfaf8;--ink:#2a1a1e;--muted:#7a6a6e;--line:#eadfdb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--maroon);color:#f3e3c0;text-align:center;font-size:14px;padding:8px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(253,250,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--maroon)}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:28px;font-size:15px}
+.links a:hover{color:var(--gold)}
+.cartbtn{background:var(--maroon);color:#fff;padding:9px 18px;border-radius:30px;font-size:15px}
+.cartbtn b{background:var(--gold2);color:var(--maroon);border-radius:20px;padding:1px 8px;margin-left:6px;font-weight:500}
+.hero{background:linear-gradient(120deg,var(--maroon) 0%,var(--maroon2) 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding-top:70px;padding-bottom:70px}
+.hero h1{font-size:clamp(40px,6vw,68px);margin-bottom:16px}
+.hero p{color:#e8d6d0;max-width:460px;margin-bottom:28px;font-size:18px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--maroon);font-weight:500;padding:13px 30px;border-radius:30px}
+.btn.ghost{background:none;border:1px solid var(--gold2);color:var(--gold2);margin-left:10px}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:min(380px,100%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:26px 20px;text-align:center;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.trust b{display:block;color:var(--maroon);font-size:16px;font-weight:500}
+section{padding:70px 0}
+.sec-head{text-align:center;margin-bottom:34px}
+.sec-head h2{font-size:clamp(32px,4vw,44px);color:var(--maroon)}
+.sec-head p{color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cat{background:var(--blush);border-radius:16px;padding:18px 10px 14px;text-align:center;transition:.2s}
+.cat:hover{background:#f1dcd5;transform:translateY(-3px)}
+.cat svg{width:76px;height:76px}
+.cat span{display:block;font-weight:500;margin-top:4px}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-bottom:26px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{padding:8px 18px;border-radius:30px;border:1px solid var(--line);background:#fff;font-size:14px}
+.tab.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+select{font:inherit;font-size:14px;padding:8px 14px;border-radius:30px;border:1px solid var(--line);background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.art{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#fff 0%,var(--blush) 100%);display:grid;place-items:center}
+.art svg{width:68%;height:68%;transition:transform .35s}
+.card:hover .art svg{transform:scale(1.07)}
+.tag{position:absolute;top:12px;left:12px;background:var(--maroon);color:#fff;font-size:12px;padding:2px 10px;border-radius:20px}
+.heart{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:#fff;font-size:20px;color:#b9a6a9;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.heart.on{color:#c0264a}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:23px}
+.meta{font-size:13px;color:var(--muted)}
+.price{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:8px}
+.price b{font-size:20px;color:var(--maroon);font-weight:500}
+.price s{color:var(--muted);font-size:14px}
+.price em{font-style:normal;color:#2f7d4f;font-size:13px}
+.add{margin-top:10px;width:100%;padding:11px;border-radius:30px;border:1px solid var(--maroon);color:var(--maroon);font-weight:500;transition:.2s}
+.add:hover{background:var(--maroon);color:#fff}
+.offer{background:linear-gradient(120deg,var(--gold2),var(--gold));color:var(--maroon);text-align:center;padding:48px 20px}
+.offer h2{font-size:clamp(30px,4vw,44px)}
+.offer code{background:var(--maroon);color:var(--gold2);padding:2px 12px;border-radius:6px;font-size:20px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.rev .st{color:var(--gold);letter-spacing:2px}
+.rev p{margin:10px 0 14px;font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.35}
+.rev small{color:var(--muted)}
+.news{background:var(--blush);text-align:center}
+.news form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.news input{padding:12px 20px;border-radius:30px;border:1px solid var(--line);width:min(340px,100%);font:inherit}
+footer{background:var(--maroon);color:#d9c4bf;padding:44px 0 24px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:26px}
+footer h3{color:var(--gold2);font-size:22px;margin-bottom:8px}
+footer li{list-style:none;margin:4px 0}
+.copy{border-top:1px solid #6b2a3b;padding-top:16px;text-align:center}
+.shade{position:fixed;inset:0;background:rgba(30,10,16,.5);opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:26px;color:var(--maroon)}
+.items{flex:1;overflow:auto;padding:10px 22px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .th{width:56px;height:56px;border-radius:10px;background:var(--blush);display:grid;place-items:center;flex:none}
+.it .th svg{width:36px;height:36px}
+.it div{flex:1;font-size:14px}
+.it b{display:block;font-weight:500}
+.q{display:flex;align-items:center;gap:8px;margin-top:4px}
+.q button{width:24px;height:24px;border-radius:50%;border:1px solid var(--line)}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.df{padding:18px 22px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;margin-bottom:6px}
+.row.t{font-size:19px;color:var(--maroon);font-weight:500}
+.df .btn{width:100%;text-align:center;margin-top:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:30px;z-index:50;transition:.3s;font-size:14px}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:860px){
+.hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:44px;padding-bottom:44px}
+.hero p{margin-inline:auto}.links{display:none}
+.trust{grid-template-columns:repeat(2,1fr)}
+.cats{grid-template-columns:repeat(3,1fr)}
+.reviews,footer .cols{grid-template-columns:1fr}
+section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- SVG art library: gold gradient + jewellery shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc8f"/><stop offset=".5" stop-color="#c49a3a"/><stop offset="1" stop-color="#8f6620"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d9cf"/><stop offset=".5" stop-color="#d9a08f"/><stop offset="1" stop-color="#a86a5b"/></linearGradient>
+</defs>
+<symbol id="ring" viewBox="0 0 120 120">
+<circle cx="60" cy="78" r="30" fill="none" stroke="url(#g)" stroke-width="8"/>
+<path d="M44 38 L52 24 H68 L76 38 L60 56Z" fill="var(--gem,#fff)" stroke="#c49a3a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M44 38H76M52 24L60 56L68 24" stroke="#c49a3a" stroke-width="1.2" fill="none" opacity=".7"/>
+</symbol>
+<symbol id="necklace" viewBox="0 0 120 120">
+<path d="M16 18 Q60 124 104 18" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5.5"/>
+<path d="M16 18 Q60 124 104 18" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="60" cy="79" r="9" fill="none" stroke="url(#g)" stroke-width="3"/>
+<path d="M60 86 C48 92 50 106 60 112 C70 106 72 92 60 86Z" fill="var(--gem,#c0264a)" stroke="#c49a3a" stroke-width="3" stroke-linejoin="round"/>
+</symbol>
+<symbol id="earrings" viewBox="0 0 120 120">
+<g id="ea"><circle cx="36" cy="20" r="5" fill="none" stroke="url(#g)" stroke-width="3"/><path d="M36 25V42" stroke="url(#g)" stroke-width="3"/>
+<path d="M36 42 C22 56 24 74 36 90 C48 74 50 56 36 42Z" fill="var(--gem,#2f7d6a)" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="96" r="4" fill="url(#g)"/></g>
+<use href="#ea" x="48"/>
+</symbol>
+<symbol id="bangle" viewBox="0 0 120 120">
+<ellipse cx="60" cy="62" rx="44" ry="36" fill="none" stroke="url(#g)" stroke-width="11"/>
+<ellipse cx="60" cy="60" rx="44" ry="36" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+<circle cx="60" cy="26" r="6" fill="var(--gem,#c0264a)" stroke="#8f6620" stroke-width="1.5"/>
+<circle cx="36" cy="34" r="3.5" fill="var(--gem,#c0264a)"/><circle cx="84" cy="34" r="3.5" fill="var(--gem,#c0264a)"/>
+</symbol>
+<symbol id="pendant" viewBox="0 0 120 120">
+<path d="M22 14 Q60 66 98 14" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+<path d="M60 44 C40 44 38 68 60 94 C82 68 80 44 60 44Z" fill="var(--gem,#2f5fa8)" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M50 56 Q54 52 60 53" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7" fill="none"/>
+</symbol>
+</svg>
+
+<div class="topbar">Free insured shipping across India &bull; BIS Hallmarked &bull; 15-day easy returns</div>
+
+<header>
+<div class="wrap nav">
+<a href="#top" class="logo">Aabharan<span>.</span></a>
+<nav class="links"><a href="#cats">Collections</a><a href="#shop">Shop</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+<button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+</div>
+</header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Jewellery made to be handed down</h1>
+<p>Hand-finished 22K gold, certified diamonds and gemstones, designed in India for weddings, festivals and everyday wear.</p>
+<a href="#shop" class="btn">Shop the collection</a><a href="#cats" class="btn ghost">Browse categories</a>
+</div>
+<div class="hero-art"><svg viewBox="0 0 120 120" style="--gem:#fff"><use href="#ring"/></svg></div>
+</div></div>
+
+<div class="wrap trust">
+<div><b>BIS Hallmarked</b>Certified purity</div>
+<div><b>Free shipping</b>Fully insured</div>
+<div><b>15-day returns</b>No questions asked</div>
+<div><b>Lifetime exchange</b>At today&rsquo;s gold rate</div>
+</div>
+
+<section id="cats"><div class="wrap">
+<div class="sec-head"><h2>Shop by category</h2><p>Five collections, one standard of craft.</p></div>
+<div class="cats" id="catGrid"></div>
+</div></section>
+
+<section id="shop" style="background:#fff"><div class="wrap">
+<div class="sec-head"><h2>Our bestsellers</h2><p>Prices include making charges. GST extra.</p></div>
+<div class="toolbar">
+<div class="tabs" id="tabs"></div>
+<select id="sort" aria-label="Sort products"><option value="0">Sort: Featured</option><option value="1">Price: low to high</option><option value="2">Price: high to low</option></select>
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<div class="offer">
+<h2>Festive offer: 10% off making charges</h2>
+<p style="margin-top:8px">Apply code <code>AABHARAN10</code> at checkout on orders above &#8377;25,000.</p>
+</div>
+
+<section id="reviews"><div class="wrap">
+<div class="sec-head"><h2>Loved by our customers</h2></div>
+<div class="reviews">
+<div class="rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;The bridal necklace looked even better in person. Packaging was beautiful and delivery was on time.&rdquo;</p><small>Lakshmi P., Visakhapatnam</small></div>
+<div class="rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Bought a solitaire ring for our anniversary. The certificate and finish were flawless.&rdquo;</p><small>Rohit K., Hyderabad</small></div>
+<div class="rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Lightweight jhumkas that I wear every week. The exchange process was simple and fair.&rdquo;</p><small>Divya S., Vijayawada</small></div>
+</div>
+</div></section>
+
+<section class="news" id="contact"><div class="wrap">
+<h2 style="font-size:40px;color:var(--maroon)">Get early access to new designs</h2>
+<p style="color:var(--muted)">One email a month. Unsubscribe anytime.</p>
+<form id="nf"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn" type="submit">Subscribe</button></form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><h3>Aabharan</h3><p>Fine gold and diamond jewellery, crafted in India since 1998.</p></div>
+<div><h3>Help</h3><ul><li>Shipping &amp; returns</li><li>Ring size guide</li><li>Gold exchange</li></ul></div>
+<div><h3>Visit us</h3><ul><li>MG Road, Visakhapatnam</li><li>+91 98765 43210</li><li>hello@aabharan.example</li></ul></div>
+</div>
+<div class="copy">&copy; 2026 Aabharan Jewellers. All rights reserved.</div>
+</div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+<div class="dh"><h3>Your cart</h3><button id="closeCart" aria-label="Close cart" style="font-size:26px">&times;</button></div>
+<div class="items" id="items"></div>
+<div class="df">
+<div class="row"><span>Subtotal</span><span id="sub">&#8377;0</span></div>
+<div class="row"><span>Shipping</span><span>Free</span></div>
+<div class="row t"><span>Total</span><span id="tot">&#8377;0</span></div>
+<button class="btn" id="checkout">Proceed to checkout</button>
+</div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- Product data: edit names, prices and colours here ----
+const P=[
+{id:1,n:"Solitaire Halo Ring",c:"Rings",m:"18K gold, 0.5 ct diamond",p:38500,o:42000,s:"ring",g:"#ffffff",t:"Bestseller"},
+{id:2,n:"Ruby Cocktail Ring",c:"Rings",m:"22K gold, natural ruby",p:24999,o:27500,s:"ring",g:"#c0264a"},
+{id:3,n:"Emerald Eternity Ring",c:"Rings",m:"18K gold, emerald",p:12999,o:14500,s:"ring",g:"#2f7d6a"},
+{id:4,n:"Temple Haram Necklace",c:"Necklaces",m:"22K gold, 42 g",p:89900,o:96000,s:"necklace",g:"#c0264a",t:"Bridal"},
+{id:5,n:"Pearl Drop Necklace",c:"Necklaces",m:"18K gold, south sea pearl",p:56000,o:60000,s:"necklace",g:"#f4efe6"},
+{id:6,n:"Peacock Jhumka",c:"Earrings",m:"22K gold, 9 g",p:21500,o:23000,s:"earrings",g:"#2f7d6a",t:"New"},
+{id:7,n:"Diamond Studs",c:"Earrings",m:"18K gold, 0.3 ct total",p:15999,o:17500,s:"earrings",g:"#ffffff"},
+{id:8,n:"Sapphire Drops",c:"Earrings",m:"14K gold, blue sapphire",p:8499,o:9500,s:"earrings",g:"#2f5fa8"},
+{id:9,n:"Kundan Kada Bangle",c:"Bangles",m:"22K gold, 28 g",p:62500,o:66000,s:"bangle",g:"#c0264a"},
+{id:10,n:"Classic Gold Bangle",c:"Bangles",m:"22K gold, 20 g",p:45000,o:47500,s:"bangle",g:"#e3c46f",t:"Everyday"},
+{id:11,n:"Blue Sapphire Pendant",c:"Pendants",m:"18K gold with chain",p:17499,o:19000,s:"pendant",g:"#2f5fa8"},
+{id:12,n:"Ruby Heart Pendant",c:"Pendants",m:"14K gold with chain",p:9999,o:11500,s:"pendant",g:"#c0264a",t:"Gift pick"}
+];
+const CATS=["Rings","Necklaces","Earrings","Bangles","Pendants"];
+const ICON={Rings:"ring",Necklaces:"necklace",Earrings:"earrings",Bangles:"bangle",Pendants:"pendant"};
+const inr=n=>"\u20B9"+n.toLocaleString("en-IN");
+const $=id=>document.getElementById(id);
+let cat="All",cart={},wish={};
+
+const svg=(s,g)=>`<svg viewBox="0 0 120 120" style="--gem:${g}" aria-hidden="true"><use href="#${s}"/></svg>`;
+
+$("catGrid").innerHTML=CATS.map(c=>`<a class="cat" href="#shop" data-c="${c}">${svg(ICON[c],"#c0264a")}<span>${c}</span></a>`).join("");
+$("tabs").innerHTML=["All",...CATS].map(c=>`<button class="tab" data-c="${c}">${c}</button>`).join("");
+
+function draw(){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.c===cat));
+  let list=P.filter(p=>cat==="All"||p.c===cat);
+  const s=$("sort").value;
+  if(s==="1")list=[...list].sort((a,b)=>a.p-b.p);
+  if(s==="2")list=[...list].sort((a,b)=>b.p-a.p);
+  $("grid").innerHTML=list.map(p=>`
+  <article class="card">
+    <div class="art">${p.t?`<span class="tag">${p.t}</span>`:""}
+      <button class="heart ${wish[p.id]?"on":""}" data-w="${p.id}" aria-label="Save to wishlist">${wish[p.id]?"\u2665":"\u2661"}</button>
+      ${svg(p.s,p.g)}</div>
+    <div class="info"><h3>${p.n}</h3><div class="meta">${p.m}</div>
+      <div class="price"><b>${inr(p.p)}</b><s>${inr(p.o)}</s><em>${Math.round((1-p.p/p.o)*100)}% off</em></div>
+      <button class="add" data-a="${p.id}">Add to cart</button></div>
+  </article>`).join("");
+}
+
+function drawCart(){
+  const ids=Object.keys(cart);
+  let sum=0,n=0;
+  $("items").innerHTML=ids.length?ids.map(i=>{
+    const p=P.find(x=>x.id==i),q=cart[i];sum+=p.p*q;n+=q;
+    return `<div class="it"><div class="th">${svg(p.s,p.g)}</div>
+    <div><b>${p.n}</b>${inr(p.p)}<div class="q"><button data-d="${i}" aria-label="Decrease">&minus;</button>${q}<button data-i="${i}" aria-label="Increase">+</button></div></div></div>`;
+  }).join(""):`<p class="empty">Your cart is empty.<br>Add a piece you love.</p>`;
+  $("count").textContent=n;$("sub").textContent=$("tot").textContent=inr(sum);
+}
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)}
+function panel(open){$("drawer").classList.toggle("on",open);$("shade").classList.toggle("on",open)}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-c],[data-a],[data-w],[data-i],[data-d]");
+  if(!t)return;
+  const d=t.dataset;
+  if(d.c){cat=d.c;draw()}
+  if(d.a){cart[d.a]=(cart[d.a]||0)+1;drawCart();toast("Added to cart")}
+  if(d.i){cart[d.i]++;drawCart()}
+  if(d.d){if(--cart[d.d]<=0)delete cart[d.d];drawCart()}
+  if(d.w){wish[d.w]=!wish[d.w];draw();toast(wish[d.w]?"Saved to wishlist":"Removed from wishlist")}
+});
+$("sort").onchange=draw;
+$("openCart").onclick=()=>panel(true);
+$("closeCart").onclick=$("shade").onclick=()=>panel(false);
+$("checkout").onclick=()=>{toast(Object.keys(cart).length?"Connect your payment gateway here":"Add an item to continue")};
+$("nf").onsubmit=e=>{e.preventDefault();e.target.reset();toast("Thanks for subscribing")};
+draw();drawCart();
+</script>
+</body>
+</html>
